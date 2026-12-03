@@ -1,23 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-
-  <head>
-    <meta charset="UTF-8">
-    <title>Ultimate</title>
-    
-
-  </head>
-    
-  <body>
-  <!-- BES_FINGERPRINT: LV_PAYOUT + WELCOME_500 + BUILD_LABEL (2026-02-04) -->
-<!DOCTYPE html>
-<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Black-Eyed Sally’s Poker Box</title>
 
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Sancreek&display=swap');
   :root{
     --bg:#0a1a2a;
     --felt:#1c3a2d;
@@ -55,7 +44,7 @@
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
   .wrap{max-width:980px;margin:18px auto;padding:14px}
 
-  .gameTitle{ text-align:center; margin: 0 0 10px; padding: 0 10px; }
+  .gameTitle{ text-align:center; margin: 12px 0 0; padding: 0 10px; }
   .titleScript{
     font-family:"Allura", cursive;
     font-size:32px;
@@ -80,10 +69,19 @@
       inset 0 0 0 1px rgba(255,255,255,.05);
     display:grid;gap:12px;
   }
-
+[data-theme="noir"] .table {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding-top: 0;
+    gap: 12px;
+  }
   .perchScore{
-    font-weight:1000;letter-spacing:.5px;
-    font-size:28px;
+    font-family:'Sancreek', Georgia, serif;
+font-weight:400;
+letter-spacing:.5px;
+font-size:32px;
     color: var(--pip-red);
     text-shadow:0 0 10px rgba(177,0,47,.25);
     animation:perchPulse 1.1s ease-in-out infinite;
@@ -188,12 +186,7 @@
 
   .slot{
     width:var(--card-w);height:var(--card-h);border-radius:var(--radius);
-    background:
-      linear-gradient(45deg, rgba(255,255,255,.09) 25%, transparent 25%) 0 0/12px 12px,
-      linear-gradient(-45deg, rgba(255,255,255,.09) 25%, transparent 25%) 0 0/12px 12px,
-      linear-gradient(45deg, transparent 75%, rgba(255,255,255,.09) 75%) 0 0/12px 12px,
-      linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.09) 75%) 0 0/12px 12px,
-      #13214c;
+    background: #48120d url("./IMG_8541.png") center / 100% 100% no-repeat;
     border:2px solid var(--slot-border);
     display:flex;align-items:center;justify-content:center;
     user-select:none;cursor:pointer;padding:0;overflow:hidden;
@@ -201,7 +194,20 @@
   }
   .slot.filled{ background:#0d2238; cursor:default; }
   .grid .slot .card{width:100%;height:100%;border:0;box-shadow:none;transform:none;opacity:1}
+  .grid .slot.scoreFlash {
+  animation: antiqueGoldFlash 3.5s ease-out;
+}
 
+@keyframes antiqueGoldFlash {
+  0%, 20% {
+    border-color: #e9bd59;
+    box-shadow: 0 0 12px rgba(233,189,89,.85),
+                inset 0 0 8px rgba(233,189,89,.45);
+  }
+  100% {
+    box-shadow: none;
+  }
+}
   .divider{
     height:1px;
     width:min(420px, 92%);
@@ -217,7 +223,7 @@
 
   .card{
     width:var(--card-w);height:var(--card-h);border-radius:var(--radius);
-    background:#fff;border:1px solid #d5d9e0;box-shadow:0 6px 18px rgba(0,0,0,.35);
+    background:radial-gradient(ellipse at 45% 40%, #f4e9cf 0%, #e8d8b5 72%, #c4a77a 100%);border:1px solid #a58b65;box-shadow:0 6px 18px rgba(0,0,0,.35);
     display:flex;align-items:center;justify-content:center;position:relative;user-select:none;cursor:pointer;color:#111;
     transform:translateY(-10px);opacity:0;
   }
@@ -227,15 +233,10 @@
   .card.back{cursor:default}
 
   .back{
-    background:
-      linear-gradient(45deg, rgba(255,255,255,.09) 25%, transparent 25%) 0 0/12px 12px,
-      linear-gradient(-45deg, rgba(255,255,255,.09) 25%, transparent 25%) 0 0/12px 12px,
-      linear-gradient(45deg, transparent 75%, rgba(255,255,255,.09) 75%) 0 0/12px 12px,
-      linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.09) 75%) 0 0/12px 12px,
-      #13214c !important;
-    border:2px solid #0f183b !important;
-    color:#fff;
-  }
+  background: #48120d url("./IMG_8541.png") center / 100% 100% no-repeat !important;
+  border: 2px solid #783c18 !important;
+  color: #fff;
+}
   .pick{outline:3px solid var(--accent)}
 
   .idx{position:absolute;left:6px;top:6px;font-weight:900;font-size:12px;line-height:1;text-align:center}
@@ -244,9 +245,25 @@
   .pip{font-size:28px;font-weight:900;opacity:.9}
   .val-badge{
     position:absolute;right:6px;bottom:6px;min-width:22px;height:20px;line-height:20px;
-    text-align:center;border-radius:6px;background:#fff;border:1px solid #bfc6d1;font-size:12px;font-weight:900;color:#111;
+    text-align:center;border-radius:6px;background:#e9d9b7;border:1px solid #b49a73;font-size:12px;font-weight:900;color:#33271d;
   }
-
+.card:not(.back)::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:
+    linear-gradient(var(--wear-angle,117deg),
+      transparent calc(var(--wear-position,45%) - 0.8%),
+      rgba(112,79,40,var(--wear-opacity,.25)) var(--wear-position,45%),
+      rgba(255,255,255,.45) calc(var(--wear-position,45%) + 0.5%),
+      transparent calc(var(--wear-position,45%) + 1.2%)),
+    radial-gradient(ellipse at 8% 90%,
+      rgba(125,83,38,.22), transparent 30%),
+    radial-gradient(ellipse at 95% 8%,
+      rgba(125,83,38,.18), transparent 25%);
+}
   .drainDock{
     position:absolute;
     right:var(--drainInset);
@@ -293,7 +310,7 @@
   }
   @keyframes spinDrain{ to{ transform:rotate(360deg);} }
 
-  .tray{display:flex;flex-direction:column;gap:8px;align-items:center}
+  .tray{display:flex;flex-direction:column;gap:0px;align-items:center}
   .bottomControls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:2px;}
   button.ctrl{
     appearance:none;border:none;background:var(--accent);color:#063b53;font-weight:1000;border-radius:10px;padding:10px 14px;cursor:pointer
@@ -326,13 +343,31 @@
     margin-top:2px;
   }
   .gameOver.show{ display:block; }
-  .gameOver.win{ color:var(--good); text-shadow:0 0 12px rgba(34,197,94,.30); }
+.gameOver.win{
+  font-family:"Sancreek", Georgia, serif;
+  font-size:36px;
+  font-weight:400;
+  letter-spacing:2px;
+  color:var(--good);
+  text-shadow:0 0 8px rgba(34,197,94,.55),
+              0 0 20px rgba(34,197,94,.25);
+}  
+
   .gameOver.lose{ color: var(--pip-red); text-shadow:0 0 12px rgba(177,0,47,.25); }
 
   .bottomBar{
-    display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center;
-    margin-top:8px;
-  }
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:10px;
+  align-items:center;
+  margin-top:8px;
+}
+.bottomBar > :first-child{
+  justify-self:end;
+}
+.bottomBar > :nth-child(3){
+  justify-self:start;
+}
   .pill{
     background:#0f172a;border:1px solid var(--edge);
     border-radius:999px;padding:6px 10px;font-weight:1000;
@@ -520,13 +555,85 @@
 
     .titleScript{ font-size: 28px; }
   }
+  .table:has(#gameOver.show) #drawRow {
+  display: none;
+}
+
+.table:has(#gameOver.show) #status,
+.table:has(#gameOver.show) .bottomControls {
+  display: none;
+}
+
+.table:has(#gameOver.show) #gameOver {
+  margin-top: 8px;
+}
+.gameTitle {
+  position: relative;
+}
+
+.sallySmoke {
+  position: absolute;
+  left: calc(50% - min(27%, 121.5px));
+top: 21%;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sallySmoke span {
+  position: absolute;
+  width: 14px;
+height: 34px;
+border-radius: 40% 60% 65% 35%;
+background: rgba(155,170,185,.65);
+filter: blur(5px);
+  opacity: 0;
+  animation: sallyRise 4s linear infinite;
+}
+
+.sallySmoke span:nth-child(2) {
+  animation-delay: -1.3s;
+}
+
+.sallySmoke span:nth-child(3) {
+  animation-delay: -2.6s;
+}
+
+@keyframes sallyRise {
+  0% {
+    transform: translate(0,0) scale(.7);
+    opacity: .55;
+  }
+  50% {
+    transform: translate(7px,-15px) scale(1.6,1.2);
+    opacity: .35;
+  }
+  100% {
+    transform: translate(18px,-35px) scale(3,1.8);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sallySmoke {
+    display: none;
+  }
+}
+
 </style>
 </head>
 
 <body>
 <div class="wrap">
   <div class="gameTitle">
-    <div class="titleScript">Black-Eyed Sally’s Poker Box.</div>
+    <img src="https://assets.codepen.io/15511238/sally-banner.jpg" alt="Black-Eyed Sally’s Poker Box — A Game of Strategy" style="width:100%;max-width:450px;height:auto;display:block;margin:0 auto;border-radius:6px;">
+  <div class="sallySmoke" aria-hidden="true">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
   </div>
 
   <div id="table" class="table frozen">
@@ -547,10 +654,10 @@
 
     <div class="panel">
       <div class="scoreWrap">
-        <div id="scorePulse" class="perchScore">0</div>
+      <div id="scorePulse" class="perchScore" style="visibility:hidden">0</div>  
       </div>
 
-      <div class="hudRow" aria-label="HUD">
+      <div class="hudRow" aria-label="HUD" style="display:none;">
         <div><span class="spadeIcon">♠</span>Grubstake: <b id="hudGrub">40/80</b></div>
 
         <div class="anteBox">
@@ -559,7 +666,6 @@
           <button id="anteBtn" class="anteConfirm pulsing" type="button">Confirm</button>
         </div>
 
-        <div>Discards: <b id="hudDiscards">3</b></div>
         <div>Hand: <b id="hudHand">1/3</b></div>
       </div>
     </div>
@@ -567,33 +673,38 @@
     <div id="grid" class="grid" aria-label="4x4 grid"></div>
 
     <div class="divider" aria-hidden="true"></div>
-
+<div style="width:min(420px,92%);margin:0 auto;height:0;position:relative;top:-12px;display:flex;justify-content:space-between;font-size:8px;font-weight:400;color:var(--pip-red);pointer-events:none;">
+  <span id="gridTodayBest">Today's Best: —</span>
+  <span id="gridWinRate">Win Rate: —</span>
+</div>
     <div id="drawRow" class="draw" aria-label="Current deal"></div>
 
     <div class="tray">
-      <div class="bottomControls">
-        <button id="discardBtn" class="ctrl secondary" disabled>Discard Visible</button>
-        <button id="restartBtn" class="ctrl">Restart</button>
+          <div class="bottomControls">
+      <button id="restartBtn" class="ctrl" style="display:none;">Restart</button>
+    </div>
+
+    <div id="status" class="status" style="margin-top:6px;"></div>
+
+    <div id="gameOver" class="gameOver" aria-live="polite">GAME OVER</div>
+<button id="winnerShareBtn" type="button" style="display:none;margin:10px auto;color:#d4af37;background:transparent;border:1px solid #d4af37;border-radius:6px;padding:8px 22px;letter-spacing:1.5px;cursor:pointer;">SHARE</button>
+
+    <div class="bottomBar">
+      <div class="pill">
+        <button id="rulesBtn" class="pillBtn" type="button">Rules</button>
       </div>
 
-      <div id="status" class="status" style="margin-top:6px;"></div>
+      <button id="discardBtn" class="ctrl secondary" disabled>Discards <b id="hudDiscards" style="color:#e11d48">3</b></button>
 
-      <div id="gameOver" class="gameOver" aria-live="polite">GAME OVER</div>
+      <div class="pill">
+        <button id="numbersBtn" class="pillBtn" type="button">The Numbers</button>
+      </div>
 
-      <div class="bottomBar">
-        <div class="pill">
-          <button id="rulesBtn" class="pillBtn" type="button">Rules</button>
-        </div>
-
-        <div class="pill">
-          <button id="numbersBtn" class="pillBtn" type="button">The Numbers</button>
-        </div>
-
-        <div class="pill">
+        <div class="pill" style="display:none;">
           <button id="chipsBtn" class="pillBtn" type="button">Manage Chips</button>
         </div>
 
-        <div class="pill" aria-label="Theme">
+      <div class="pill" aria-label="Theme" style="display:none;">  
           <select id="themePicker" aria-label="Theme Picker">
             <option value="perch">Perch Cyan</option>
             <option value="emerald">Emerald Felt</option>
@@ -607,8 +718,12 @@
   </div>
 
   <footer>
-    © <span id="year"></span> <b>Kenneth Murray</b>. Black-Eyed Sally’s Poker Box™. — Build <span id="build">dev-chips-v2 (2/1/2026)</span>
-  </footer>
+  © <span id="year"></span> <a href="mailto:arithmetika2@gmail.com" style="color:#d4af37;text-decoration:none;">Kenneth A. Murray</a> · Black-Eyed Sally’s Poker Box™ · All Rights Reserved
+
+  <div style="margin:24px 0 12px;text-align:center;font-family:Georgia,serif;font-size:13px;color:#c4cdd8;">
+  Enjoy the challenge? <a href="https://hierarchy.games" target="_blank" rel="noopener noreferrer" style="color:#d4af37;text-decoration:none;">Discover HIERARCHY</a>
+</div>
+</footer>
 </div>
 
 <!-- Rules Modal -->
@@ -616,35 +731,36 @@
   <div class="modal">
     <div class="modalHeader">
       <h2>Rules</h2>
-      <button id="rulesCloseBtn" type="button">Close</button>
-    </div>
+     <button id="rulesCloseBtn" type="button">Close</button>
+</div>
+<div class="rules">
 
-    <div class="rules">
       <ul>
-        <li><b>Objective:</b> Over three hands, grow your Grubstake from <b>40</b> to <b>80+</b> by building scoring combinations on the 4×4 grid.</li>
+  <li><b>Objective:</b> Score <b style="color:var(--pip-red);">110 points</b> or more by strategically placing 16 cards on the 4×4 grid.</li>
 
-        <li><b>Hand Goal:</b> Each hand requires a score of <b>110</b> or higher to win. Exceptional scores in Hand 1 or 2 (above 125) reduce the next hand’s goal.</li>
+  <li><b>Deal &amp; Placement:</b> Accept the first visible card or discard it to reveal the remaining two. Choose one card to place on any unoccupied space.</li>
 
-        <li><b>Scoring Combinations:</b>
-          <ul>
-            <li><b>Pair (2 cards):</b> Identical number cards score their total value. Identical face cards (J-Q-K) score 20.</li>
-            <li><b>Run (3–4 cards):</b> Consecutive ranks in the <b>same suit</b> score double their total value.</li>
-            <li><b>Set (3–4 cards):</b> Same rank scores double total value.</li>
-          </ul>
-        </li>
+  <li><b>Scoring Combinations:</b> Build combinations horizontally or vertically using adjacent cards.
+    <ul>
+      <li><b>Pair (2 cards):</b> Identical ranks score their combined value.</li>
+      <li><b>Run (3–4 cards):</b> Consecutive ranks of the same suit score double their combined value.</li>
+      <li><b>Set (3–4 cards):</b> Identical ranks score double their combined value.</li>
+    </ul>
+  </li>
 
-        <li><b>Joker:</b> May never be placed on the grid. Discarding it earns <b>+5 points</b>.</li>
+  <li><b>Card Values:</b> Aces are worth 1 point. Number cards retain their face value. Jacks, Queens and Kings are worth 10 points each.</li>
 
-        <li><b>Deal &amp; Placement:</b> Cards are dealt in groups of three. One card must be placed on the grid per deal.</li>
+  <li><b>Combinations:</b> Distinct scoring combinations may overlap. Smaller combinations contained entirely within a larger scoring combination in the same row or column are not counted separately.</li>
 
-        <li><b>Discards:</b> Only the first visible card may be discarded. Maximum three discards per hand.</li>
+  <li><b>Discards:</b> A maximum of three regular discards is permitted per game. Only the first visible card may be discarded, except for Jokers. Each regular discard deducts its point value from your score.</li>
 
-        <li><b>Penalties:</b> Discarded cards add penalty points equal to their value. Final hand score = Grid Total − Penalties + Joker bonus.</li>
+  <li><b>Jokers:</b> Discarding a Joker earns 5 bonus points without using a regular discard. Jokers cannot be placed on the grid.</li>
 
-        <li><b>Ante:</b> Before each hand, choose your wager. Winning pays even money (Ante returned + equal amount).</li>
+  <li><b>Victory:</b> Complete the grid with a final score of 110 or higher.</li>
 
-        <li><b>Game Win:</b> Reach <b>80</b> Grubstake to win the game. If Grubstake falls to 0, the game ends.</li>
-      </ul>
+  <li><b>Personal Statistics:</b> Challenge yourself to improve Today's Best and your overall Win Rate.</li>
+</ul>
+
     </div>
   </div>
 </div>
@@ -745,7 +861,7 @@
     document.documentElement.setAttribute("data-theme", name === "perch" ? "" : name);
     localStorage.setItem(THEME_KEY, name);
   }
-  const savedTheme = localStorage.getItem(THEME_KEY) || "perch";
+  const savedTheme = "noir";
   themePicker.value = savedTheme;
   applyTheme(savedTheme);
   themePicker.addEventListener("change", (e)=>applyTheme(e.target.value));
@@ -1051,6 +1167,8 @@
     setText("a_games", String(a.games));
     setText("a_wins", String(a.wins));
     setText("a_rate", fmtRate(a.games, a.wins));
+    setText("gridWinRate", "Win Rate: " + fmtRate(a.games, a.wins));
+  setText("gridTodayBest", "Today's Best: " + fmtBest(t.bestFinal));  
     setText("a_avgFinal", fmtAvg(a.sumFinal, a.games));
   }
 
@@ -1079,30 +1197,58 @@
   }
 
   const shareBtn = document.getElementById("numbersShareBtn");
-  if (shareBtn){
-    shareBtn.addEventListener("click", async ()=>{
-      renderNumbers();
-      const a_games = document.getElementById("a_games")?.textContent || "0";
-      const a_wins = document.getElementById("a_wins")?.textContent || "0";
-      const a_bestFinal = document.getElementById("a_bestFinal")?.textContent || "—";
-      const a_bestHand = document.getElementById("a_bestHand")?.textContent || "—";
+  let autoRestartTimer = null;
 
-      const text =
-`Black-Eyed Sally’s Poker Box — The Numbers
-All-Time: Games ${a_games} | Wins ${a_wins}
-Best Final Game: ${a_bestFinal}
-Best Hand: ${a_bestHand}`;
+async function shareResults(victory = false){
+  renderNumbers();
 
-      try{
-        if (navigator.share){
-          await navigator.share({ text });
-        } else {
-          await navigator.clipboard.writeText(text);
-          alert("Copied to clipboard.");
-        }
-      }catch(_){}
-    });
+  const games = document.getElementById("a_games")?.textContent || "0";
+  const wins = document.getElementById("a_wins")?.textContent || "0";
+  const bestFinal = document.getElementById("a_bestFinal")?.textContent || "—";
+  const bestHand = document.getElementById("a_bestHand")?.textContent || "—";
+
+  const text = [
+    "Black-Eyed Sally’s Poker Box",
+    victory ? "WINNER! Score: " + netScore() : "The Numbers",
+    "All-Time: Games " + games + " | Wins " + wins,
+    "Best Final Game: " + bestFinal,
+    "Best Hand: " + bestHand,
+    "",
+    "Play free at PokerBox.online"
+  ].join("\n");
+
+  try {
+    if (navigator.share){
+      await navigator.share({ text, url: "https://pokerbox.online" });
+    } else {
+      await navigator.clipboard.writeText(text);
+      alert("Copied to clipboard.");
+    }
+  } catch (err){
+    if (err.name !== "AbortError"){
+      alert("Sharing unavailable. Please try again.");
+    }
   }
+}
+
+if (shareBtn){
+  shareBtn.addEventListener("click", () => shareResults(false));
+}
+
+document.getElementById("winnerShareBtn").addEventListener("click", async function(){
+  clearTimeout(autoRestartTimer);
+  this.disabled = true;
+  try {
+    await shareResults(true);
+  } finally {
+    this.disabled = false;
+    autoRestartTimer = setTimeout(() => {
+      if (frozen && gameOverEl.classList.contains("show")){
+        restartGame();
+      }
+    }, 15000);
+  }
+});
 
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   const TICK = { baseFreq: 520, step: 50, dur: 0.03, vol: 0.05 };
@@ -1201,6 +1347,7 @@ Best Hand: ${a_bestHand}`;
   function updateHUD(){
     const ns = netScore();
     scorePulseEl.textContent = String(ns);
+    scorePulseEl.style.visibility = ns !== 0 ? "visible" : "hidden";
     scorePulseEl.classList.toggle("win", ns >= currentTarget);
 
     if (grubRaw >= WIN_THRESHOLD){
@@ -1211,7 +1358,24 @@ Best Hand: ${a_bestHand}`;
       hudGrubEl.classList.remove("surplus");
     }
 
-    hudDiscardsEl.textContent = String(Math.max(0, DISCARD_LIMIT - discardsUsed));
+   const remainingDiscards = Math.max(0, DISCARD_LIMIT - discardsUsed);
+    const jokerSelected = selectedIndex !== null &&
+      offer[selectedIndex]?.rank === "JOKER";
+
+    hudDiscardsEl.textContent = String(remainingDiscards);
+
+    discardBtn.style.visibility =
+      remainingDiscards > 0 || jokerSelected ? "visible" : "hidden";
+
+    document.getElementById("drain").style.display = "none";
+
+    const gameStarted = placed.some(Boolean);
+
+    document.getElementById("rulesBtn").parentElement.style.visibility =
+      gameStarted ? "hidden" : "visible";
+
+    document.getElementById("numbersBtn").parentElement.style.visibility =
+      gameStarted ? "hidden" : "visible";
     hudHandEl.innerHTML = `<span class="hudNum">${handIndex}</span><span class="hudKeep">/${HANDS_TOTAL}</span>`;
   }
 
@@ -1219,11 +1383,11 @@ Best Hand: ${a_bestHand}`;
     gameOverEl.classList.add("show");
     gameOverEl.classList.remove("win","lose");
 
-    const wonOverall = (grubRaw >= WIN_THRESHOLD);
+    const wonOverall = (netScore() >= currentTarget);
     gameOverEl.textContent = wonOverall ? "WINNER" : "GAME OVER";
     if (wonOverall) gameOverEl.classList.add("win");
     else gameOverEl.classList.add("lose");
-
+document.getElementById("winnerShareBtn").style.display = wonOverall ? "block" : "none";
     setStatus("");
   }
 
@@ -1233,6 +1397,16 @@ Best Hand: ${a_bestHand}`;
 
   function renderFace(card){
     const elc = el("div","card show "+(card.rank==="JOKER" ? "black" : suitColor(card.suit)),"");
+    if (!card.wear) {
+  card.wear = {
+    angle: Math.floor(Math.random() * 360),
+    position: 20 + Math.random() * 60,
+    opacity: 0.15 + Math.random() * 0.20
+  };
+}
+elc.style.setProperty("--wear-angle", card.wear.angle + "deg");
+elc.style.setProperty("--wear-position", card.wear.position + "%");
+elc.style.setProperty("--wear-opacity", card.wear.opacity);
     if(card.rank==="JOKER"){
       elc.innerHTML = `<div class="pip">🃏</div><div class="val-badge">+5</div>`;
       return elc;
@@ -1305,7 +1479,7 @@ Best Hand: ${a_bestHand}`;
     updateHUD();
   }
 
-  function buildGrid(){
+  function buildGrid(newIndex = -1){
     gridEl.innerHTML="";
     for (let i=0;i<GRID_SIZE;i++){
       const s = el("div","slot","");
@@ -1319,6 +1493,25 @@ Best Hand: ${a_bestHand}`;
       }
       gridEl.appendChild(s);
     }
+     const clusters = [];
+    for (let r = 0; r < 4; r++) {
+      clusters.push(...computeLineBest(
+        [r*4, r*4+1, r*4+2, r*4+3], true));
+    }
+    for (let c = 0; c < 4; c++) {
+      clusters.push(...computeLineBest(
+        [c, c+4, c+8, c+12], true));
+    }
+
+    clusters.forEach(group => {
+  if (group.includes(newIndex)) {
+    group.forEach(i => {
+      gridEl.children[i].classList.add("scoreFlash");
+    });
+  }
+});
+
+
   }
 
   function computeLineBest(indices){
@@ -1370,24 +1563,32 @@ Best Hand: ${a_bestHand}`;
       return best;
     }
 
-    const n = cards.length;
-    const dp = Array(n+1).fill(0);
-    dp[n]=0;
+     const n = cards.length;
+const runs = [];
 
-    for (let i=n-1;i>=0;i--){
-      let best = dp[i+1];
-      for (const L of [4,3,2]){
-        if (i+L <= n){
-          const s = scoreRun(i, L);
-          if (s > 0){
-            const cand = s + dp[i+L];
-            if (cand > best) best = cand;
-          }
-        }
-      }
-      dp[i] = best;
+for (let i = 0; i < n; i++) {
+  for (const L of [4, 3, 2]) {
+    if (i + L > n) continue;
+    const s = scoreRun(i, L);
+    if (s > 0) {
+      runs.push({ i, L, s });
     }
-    return dp[0];
+  }
+}
+
+const chosen = runs.filter(a =>
+  !runs.some(b =>
+    b.L > a.L &&
+    b.i <= a.i &&
+    b.i + b.L >= a.i + a.L
+  )
+);
+
+if (arguments[1] === true) {
+  return chosen.map(a => indices.slice(a.i, a.i + a.L));
+}
+
+return chosen.reduce((total, a) => total + a.s, 0);
   }
 
   function computeGridScoring(){
@@ -1438,6 +1639,26 @@ Best Hand: ${a_bestHand}`;
     if (offer.length===0) return;
     if (selectedIndex===null) return;
     if (placed[index]) return;
+    if (String(offer[selectedIndex].rank) === "6") {
+      const row = Math.floor(index / 4);
+      const col = index % 4;
+
+      const isSix = (r, c) =>
+        r >= 0 && r < 4 && c >= 0 && c < 4 &&
+        (r * 4 + c === index ||
+         String(placed[r * 4 + c]?.rank) === "6");
+
+      for (const [dr, dc] of [[0, 1], [1, 0]]) {
+        for (let k = -2; k <= 0; k++) {
+          if ([0, 1, 2].every(n =>
+            isSix(row + (k + n) * dr,
+                  col + (k + n) * dc))) {
+            alert("Three consecutive sixes are prohibited.");
+            return;
+          }
+        }
+      }
+    }
 
     placed[index] = offer[selectedIndex];
     baseScore = computeGridScoring().base;
@@ -1445,7 +1666,7 @@ Best Hand: ${a_bestHand}`;
     offer = [];
     selectedIndex = null;
 
-    buildGrid();
+   buildGrid(index); 
     renderOffer();
     updateHUD();
 
@@ -1457,16 +1678,20 @@ Best Hand: ${a_bestHand}`;
   }
 
   function discardVisible(){
-    if (frozen) return;
-    if (!(phase==="initial" && selectedIndex===0)) return;
+    if (frozen || selectedIndex === null) return;
 
-    const card = offer[0];
-    const isJoker = (card && card.rank === "JOKER");
-    const outOfDiscards = (discardsUsed >= DISCARD_LIMIT);
-    if (outOfDiscards && !isJoker) return;
+    const idx = selectedIndex;
+    const card = offer[idx];
+    if (!card) return;
 
-    const visibleCardEl = drawEl.querySelector(".card:not(.back)");
-    animateDiscardToDrain(visibleCardEl);
+    const isJoker = card.rank === "JOKER";
+    const initialDiscard = phase === "initial" && idx === 0;
+    const remainingJoker = phase === "mustPlaceFromRemaining" && idx > 0 && isJoker;
+
+    if (!initialDiscard && !remainingJoker) return;
+    if (discardsUsed >= DISCARD_LIMIT && !isJoker) return;
+
+    animateDiscardToDrain(drawEl.children[idx]);
 
     if (isJoker){
       jokerBonus += 5;
@@ -1475,14 +1700,23 @@ Best Hand: ${a_bestHand}`;
       discardsUsed++;
     }
 
+    if (remainingJoker){
+      offer.splice(idx, 1);
+    }
+
     phase = "mustPlaceFromRemaining";
     selectedIndex = null;
+
+    if (offer.length <= 1){
+      dealTrio();
+      return;
+    }
 
     renderOffer();
     updateHUD();
   }
 
-  function finishHand(){
+    function finishHand(){
     setFrozen(true);
     offer = [];
     drawEl.innerHTML = "";
@@ -1492,56 +1726,25 @@ Best Hand: ${a_bestHand}`;
     const final = netScore();
     const won = final >= currentTarget;
 
-    bestHandThisGame = (bestHandThisGame == null) ? final : Math.max(bestHandThisGame, final);
+    bestHandThisGame = final;
 
-    let nextCarry = 0;
-    if (handIndex <= 2 && final > 125) nextCarry = final - 125;
-
-    if (won){
-      grubRaw = grubRaw + (2 * anteLocked);
-    }
-
+    recordGame(final, final, won);
+    renderNumbers();
     updateHUD();
+    scorePulseEl.style.visibility = "visible";
+    showGameOver();
 
-    anteLocked = 0;
-    anteInputEl.value = "0";
-
-    setTimeout(() => {
-      if (grubRaw <= 0){
-        recordGame(grubRaw, bestHandThisGame, false);
-        renderNumbers();
-        showGameOver();
-        return;
+    autoRestartTimer = setTimeout(() => {
+      if (frozen && gameOverEl.classList.contains("show")){
+        restartGame();
       }
-
-      if (handIndex >= 3){
-        carryExcess = nextCarry;
-
-        const didWin = (grubRaw >= WIN_THRESHOLD);
-
-        const credited = didWin ? creditChipsFromGameWin(grubRaw) : 0;
-        if (credited > 0){
-          showChipToast(`Chips: ${Math.floor(chipState.balance)}`);
-        }
-
-        recordGame(grubRaw, bestHandThisGame, didWin);
-        renderNumbers();
-
-        updateHUD();
-        showGameOver();
-        return;
-      }
-
-      handIndex += 1;
-      carryExcess = nextCarry;
-      beginHand(handIndex);
-    }, 300);
+  }, won ? 15000 : 5000);
   }
 
   function beginHand(handNumber){
     gameOverEl.classList.remove("show","win","lose");
     gameOverEl.textContent = "GAME OVER";
-
+document.getElementById("winnerShareBtn").style.display = "none";
     currentTarget = Math.max(0, BASE_TARGET - carryExcess);
 
     deck = shuffle(buildDeck());
@@ -1562,8 +1765,9 @@ Best Hand: ${a_bestHand}`;
     drawEl.innerHTML = "";
     updateHUD();
 
-    setFrozen(true);
-    setStatusHTML(`Choose your Ante to begin Hand ${handNumber}. Goal: <span class="goalNum">${currentTarget}</span>`);
+    setFrozen(false);
+setStatus("");
+dealTrio();
   }
 
   function confirmAnte(){
@@ -1601,20 +1805,9 @@ Best Hand: ${a_bestHand}`;
   }
 
   function requestNewGame(){
-    refreshChipsUI();
-
-    const spend = trySpendForNewGame();
-    if (!spend.ok){
-      const ms = nextMidnightEtMs(new Date());
-      setStatus(`Not enough chips. Next free deposit after midnight ET (credited on next visit). Time until midnight: ${fmtCountdown(ms)}.`);
-      chipsOverlay.classList.add("show");
-      return;
-    }
-
     setStatus("");
-    showChipToast(`Chips: ${Math.floor(chipState.balance)}`);
     restartGame();
-  }
+  }  
 
   discardBtn.addEventListener("click", discardVisible);
   restartBtn.addEventListener("click", requestNewGame);
@@ -1629,8 +1822,4 @@ Best Hand: ${a_bestHand}`;
 })();
 </script>
 </body>
-</html>
-    
-  </body>
-  
 </html>
